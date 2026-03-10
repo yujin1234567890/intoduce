@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김민수 | Software Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --text-bright: #e2e8f0;
+            --text-dim: #94a3b8;
+            --accent: #5eead4;
+            --glass: rgba(30, 41, 59, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* 1. 요청하신 세련된 한글 서체(Pretendard) 적용 */
+        body { 
+            background-color: var(--bg-dark); 
+            color: var(--text-dim); 
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+            line-height: 1.7;
+            letter-spacing: -0.02em;
+            overflow-x: hidden;
+        }
+
+        /* 배경 조명 효과 */
+        .spotlight {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            background: radial-gradient(600px circle at var(--x) var(--y), rgba(29, 78, 216, 0.15), transparent 80%);
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            padding: 0 50px;
+        }
+
+        /* 왼쪽 고정 헤더 */
+        header {
+            width: 45%;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 100px 0;
+            z-index: 2;
+        }
+
+        /* 프로필 사진 디자인 */
+        .profile-box {
+            margin-bottom: 2rem;
+            position: relative;
+            width: fit-content;
+        }
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px solid rgba(94, 234, 212, 0.2);
+            padding: 5px;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: var(--glass);
+        }
+        .profile-box:hover .profile-img {
+            border-color: var(--accent);
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 25px rgba(94, 234, 212, 0.3);
+        }
+
+        header h1 { color: var(--text-bright); font-size: 3.2rem; font-weight: 800; letter-spacing: -0.04em; }
+        header h2 { color: var(--text-bright); font-size: 1.3rem; font-weight: 600; margin-top: 5px; }
+        header .slogan { margin-top: 20px; max-width: 300px; font-weight: 400; color: var(--text-dim); }
+
+        /* 네비게이션 메뉴 */
+        nav { margin-top: 50px; }
+        nav ul { list-style: none; }
+        nav li { margin-bottom: 20px; }
+        nav a { 
+            text-decoration: none; 
+            color: var(--text-dim); 
+            font-size: 0.85rem; 
+            font-weight: 700; 
+            letter-spacing: 0.15em;
+            display: flex;
+            align-items: center;
+            transition: 0.3s;
+        }
+        nav a span { width: 30px; height: 1px; background: var(--text-dim); margin-right: 15px; transition: 0.3s; }
+        nav a:hover, nav a.active { color: var(--accent); }
+        nav a:hover span, nav a.active span { width: 60px; background: var(--accent); }
+
+        /* 오른쪽 스크롤 메인 영역 */
+        main {
+            width: 55%;
+            padding: 100px 0;
+            z-index: 2;
+        }
+
+        section { margin-bottom: 120px; }
+        p { margin-bottom: 24px; font-size: 1.05rem; opacity: 0.9; }
+        .highlight { color: var(--text-bright); font-weight: 600; }
+
+        /* 경험/프로젝트 카드 */
+        .card {
+            padding: 25px;
+            border-radius: 12px;
+            transition: 0.3s;
+            cursor: pointer;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 24px;
+        }
+        .card:hover { background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.05); }
+        .card .year { font-size: 0.8rem; min-width: 100px; padding-top: 5px; font-weight: 600; color: var(--text-dim); }
+        .card h3 { color: var(--text-bright); font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
+        .card h3 i { font-size: 0.85rem; margin-left: 6px; transition: 0.3s; }
+        .card:hover h3 { color: var(--accent); }
+        .card:hover h3 i { transform: translate(4px, -4px); }
+
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+        .tag { 
+            background: rgba(94, 234, 212, 0.1); 
+            color: var(--accent); 
+            padding: 5px 14px; 
+            border-radius: 20px; 
+            font-size: 0.75rem; 
+            font-weight: 600; 
+        }
+
+        .socials { display: flex; gap: 24px; font-size: 1.6rem; }
+        .socials a { color: var(--text-dim); transition: 0.3s; }
+        .socials a:hover { color: var(--text-bright); }
+
+        @media (max-width: 768px) {
+            .container { flex-direction: column; padding: 0 30px; }
+            header { width: 100%; height: auto; position: relative; padding: 80px 0; }
+            main { width: 100%; padding-top: 0; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="spotlight"></div>
+
+    <div class="container">
+        <header>
+            <div>
+                <div class="profile-box">
+                    <img src="P.png" alt="김민수 프로필" class="profile-img">
+                </div>
+
+                <h1>김민수</h1>
+                <h2>Software Developer</h2>
+                <p class="slogan">기술은 사람을 위해 존재한다는 믿음으로 가치 있는 코드를 씁니다.</p>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#about" class="active"><span></span>ABOUT</a></li>
+                        <li><a href="#experience"><span></span>EXPERIENCE</a></li>
+                        <li><a href="#projects"><span></span>STRENGTH</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="socials">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+        </header>
+
+        <main>
+            <section id="about">
+                <p>
+                    안녕하세요. <span class="highlight">2년차 웹 개발자 김민수</span>입니다.
+                    스타트업에서 실무를 다지며 변화하는 기술 트렌드 속에서 사용자 경험을 개선하는 해결책을 찾는 과정에 매력을 느끼고 있습니다.
+                </p>
+                <p>
+                    단순한 코드 작성을 넘어 <span class="highlight">컴퓨터공학적 기초</span>를 바탕으로 효율적이고 유지보수가 용이한 시스템을 구축하는 것을 목표로 합니다.
+                </p>
+            </section>
+
+            <section id="experience">
+                <div class="card">
+                    <div class="year">2023 — 현재</div>
+                    <div>
+                        <h3>웹 개발 매니저 · 스타트업 <i class="fas fa-arrow-up-right-from-square"></i></h3>
+                        <p>프론트엔드 개발 및 UI/UX 개선 업무 담당. 기술적 솔루션을 통해 사용자 이탈률을 15% 감소시켰습니다.</p>
+                        <div class="tags">
+                            <div class="tag">JavaScript</div>
+                            <div class="tag">React</div>
+                            <div class="tag">Tailwind</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="year">2021 — 2023</div>
+                    <div>
+                        <h3>컴퓨터공학 전공 및 학회 활동 <i class="fas fa-arrow-up-right-from-square"></i></h3>
+                        <p>후배 멘토링 및 프로그래밍 기초 강의 진행. 복잡한 개념을 쉽게 설명하는 능력을 길렀습니다.</p>
+                        <div class="tags">
+                            <div class="tag">Algorithm</div>
+                            <div class="tag">Mentoring</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects">
+                <div class="card">
+                    <div class="year">HACKATHON</div>
+                    <div>
+                        <h3>지역 상권 활성화 앱 <i class="fas fa-arrow-up-right-from-square"></i></h3>
+                        <p>교내 해커톤 우수상 수상 프로젝트. 48시간 내에 팀원들과 풀스택 기능을 구현하여 리더십을 발휘했습니다.</p>
+                        <div class="tags">
+                            <div class="tag">React Native</div>
+                            <div class="tag">API Design</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="opacity: 0.7;">
+                    <div class="year">STRENGTH</div>
+                    <div>
+                        <h3>협업과 소통 지향 <i class="fas fa-arrow-up-right-from-square"></i></h3>
+                        <p>디자이너와 기획자의 언어를 이해하며 공동의 목표를 달성하는 과정을 즐깁니다.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // 마우스 빛 효과
+        const spotlight = document.querySelector('.spotlight');
+        window.addEventListener('mousemove', e => {
+            spotlight.style.setProperty('--x', `${e.clientX}px`);
+            spotlight.style.setProperty('--y', `${e.clientY}px`);
+        });
+
+        // 스크롤 시 메뉴 활성화
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').includes(current)) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
